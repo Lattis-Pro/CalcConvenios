@@ -640,6 +640,9 @@
       }
 
       html, body {
+        display: block !important;
+        width: 100% !important;
+        min-height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
@@ -654,15 +657,17 @@
 
       #printWrapper {
         display: block !important;
-        width: 210mm !important;
+        width: 100% !important;
+        max-width: 210mm !important;
         margin: 0 auto !important;
       }
 
-      /* HOJA 1: FICHA EVALUACIÓN (sad_page-0001.jpg) */
+      /* HOJA 1: FICHA EVALUACIÓN (ocupa ~80-85% útil de la hoja A4, centrada) */
       .print-page-1 {
         position: relative !important;
-        width: 210mm !important;
-        height: 297mm !important;
+        width: 196mm !important;
+        height: 277mm !important;
+        margin: 8mm auto 0 auto !important;
         overflow: hidden !important;
         page-break-after: always !important;
         break-after: page !important;
@@ -691,7 +696,7 @@
 
       .p-field {
         position: absolute !important;
-        font-size: 8pt !important;
+        font-size: 8.2pt !important;
         font-weight: 700 !important;
         line-height: 1 !important;
         white-space: nowrap !important;
@@ -699,21 +704,28 @@
         box-sizing: border-box !important;
       }
 
-      /* HOJA 2: CRONOGRAMA MODELO EXACTO (cromo_page-0001.jpg)
-         Antes: height:297mm + overflow:hidden recortaba las cuotas finales (cortaba en la cuota 67 de 72)
-         mientras "Totales a pagar" sí las incluía. Ahora nada se oculta: el alto es automático y las
-         filas se compactan para que las 72 cuotas + gracia quepan en un A4. */
+      /* HOJA 2: CRONOGRAMA MODELO EXACTO (80% ancho A4, ajustado para 72 cuotas + gracia en 1 sola hoja) */
       .print-page-2 {
         position: relative !important;
-        width: 210mm !important;
+        width: 176mm !important;
         height: auto !important;
-        padding: 7mm 12mm 5mm 12mm !important;
+        margin: 0 auto !important;
+        padding: 4mm 0 3mm 0 !important;
         box-sizing: border-box !important;
         background: #ffffff !important;
         overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .print-page-2 .bcp-cron-sheet { padding: 0 !important; }
-      .print-page-2 .bcp-cron-table td { padding: 0.55px 3px !important; line-height: 1.0 !important; }
+      .print-page-2 .bcp-cron-sheet img { height: 22px !important; }
+      .print-page-2 .bcp-cron-title { font-size: 10.5pt !important; padding-bottom: 1px !important; margin-bottom: 1px !important; }
+      .print-page-2 .bcp-cron-notes { font-size: 6.3pt !important; line-height: 1.15 !important; margin-bottom: 4px !important; }
+      .print-page-2 .bcp-cron-rates { font-size: 6.3pt !important; width: 320px !important; margin-bottom: 4px !important; }
+      .print-page-2 .bcp-cron-table { font-size: 5.8pt !important; }
+      .print-page-2 .bcp-cron-table th { padding: 2px 1.5px !important; line-height: 1.0 !important; }
+      .print-page-2 .bcp-cron-table td { padding: 0.35px 2.5px !important; line-height: 1.02 !important; }
+      .print-page-2 .bcp-row-totales td { padding: 1.8px 2.5px !important; }
       .print-page-2 .bcp-cron-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
     }
   </style>
